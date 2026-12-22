@@ -1,0 +1,36 @@
+{
+  "note": "Ground truth for tuning. Keep exactly ONE scenario per capture file - duplicating a capture under two names (one labelled, one not) double-counts it and the unlabelled copy scores every alert as a false positive. Prefer adding a new scenario block over hand-editing an existing one.",
+  "baseline": "output/baseline.json",
+  "scenarios": [
+    {"name": "attack_nov15", "capture": "data/attack.pcap", "auth_log": "data/attack_auth.log", "year": 2026,
+     "window": ["2026-11-15T14:03:00", "2026-11-15T14:08:30"],
+     "labels": [
+       {"id": "n15-scan", "name": "nmap SYN scan 1-1000", "category": "port_scan", "malicious": true, "start": "2026-11-15T14:04:52", "end": "2026-11-15T14:04:54"},
+       {"id": "n15-ssh", "name": "SSH password guessing, 10 attempts", "category": "ssh_bruteforce", "malicious": true, "start": "2026-11-15T14:05:25", "end": "2026-11-15T14:05:56"},
+       {"id": "n15-dns", "name": "DNS burst (30 nslookup)", "category": "dns_burst", "malicious": true, "start": "2026-11-15T14:06:10", "end": "2026-11-15T14:06:22"}]},
+    {"name": "normal_nov15", "capture": "data/normal.pcap", "auth_log": "data/normal_auth.log", "year": 2026,
+     "window": ["2026-11-15T13:50:00", "2026-11-15T14:03:30"],
+     "labels": [{"id": "norm-typos", "name": "ordinary logins incl. a few mistyped passwords", "category": "benign", "malicious": false, "start": "2026-11-15T13:55:00", "end": "2026-11-15T14:03:00"}]},
+    {"name": "revshell_nov16", "capture": "data/rs.pcap", "auth_log": "data/rs_auth.log", "hostlog": "data/rs_host.log", "year": 2026,
+     "window": ["2026-11-16T20:38:00", "2026-11-16T20:44:00"],
+     "labels": [
+       {"id": "n16-ssh", "name": "SSH guessing then successful login", "category": "ssh_bruteforce", "malicious": true, "start": "2026-11-16T20:39:19", "end": "2026-11-16T20:40:00"},
+       {"id": "n16-shell", "name": "reverse shell to 127.0.0.1:4444", "category": "reverse_shell", "malicious": true, "start": "2026-11-16T20:40:46", "end": "2026-11-16T20:41:26"}]},
+    {"name": "c2_nov17", "capture": "data/c2.pcap",
+     "window": ["2026-11-17T03:46:30", "2026-11-17T03:52:00"],
+     "labels": [
+       {"id": "c2-8000", "name": "beacon, 0% jitter", "category": "c2_beacon", "malicious": true, "port": 8000, "start": "2026-11-17T03:47:26", "end": "2026-11-17T03:50:38"},
+       {"id": "c2-8001", "name": "beacon, +/-20% jitter", "category": "c2_beacon", "malicious": true, "port": 8001, "start": "2026-11-17T03:47:38", "end": "2026-11-17T03:50:56"},
+       {"id": "c2-8002", "name": "beacon, +/-50% jitter", "category": "c2_beacon", "malicious": true, "port": 8002, "start": "2026-11-17T03:47:46", "end": "2026-11-17T03:50:46"},
+       {"id": "c2-8003", "name": "random human-like polling (not a beacon)", "category": "benign", "malicious": false, "port": 8003, "start": "2026-11-17T03:47:00", "end": "2026-11-17T03:51:30"}]},
+    {"name": "fullchain_nov17", "capture": "data/fc.pcap", "auth_log": "data/fc_auth.log", "hostlog": "data/fc_host.log", "year": 2026,
+     "window": ["2026-11-17T21:39:43", "2026-11-17T21:46:00"],
+     "labels": [
+       {"id": "fc-scan", "name": "nmap SYN scan 1-1000", "category": "port_scan", "malicious": true, "start": "2026-11-17T21:40:10", "end": "2026-11-17T21:40:12"},
+       {"id": "fc-ssh", "name": "SSH guessing then login", "category": "ssh_bruteforce", "malicious": true, "start": "2026-11-17T21:40:19", "end": "2026-11-17T21:41:02"},
+       {"id": "fc-shell", "name": "reverse shell to 127.0.0.1:4444", "category": "reverse_shell", "malicious": true, "start": "2026-11-17T21:41:12", "end": "2026-11-17T21:41:44"},
+       {"id": "fc-beacon", "name": "beacon to 127.0.0.1:8000", "category": "c2_beacon", "malicious": true, "port": 8000, "start": "2026-11-17T21:42:06", "end": "2026-11-17T21:45:20"}]},
+    {"name": "benign_eval", "capture": "data/bm_eval.pcap", "auth_log": "data/bm_eval_auth.log", "year": 2026,
+     "labels_file": "data/bm_eval_events.json"}
+  ]
+}

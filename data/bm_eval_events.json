@@ -1,0 +1,40 @@
+{
+  "window": [
+    "2026-11-22T07:26:29",
+    "2026-11-22T07:29:40"
+  ],
+  "labels": [
+    {
+      "id": "bm-health",
+      "name": "health-check poller every 15s to 127.0.0.1:8100",
+      "category": "benign",
+      "malicious": false,
+      "start": "2026-11-22T07:26:29",
+      "end": "2026-11-22T07:29:30"
+    },
+    {
+      "id": "bm-transfer",
+      "name": "local download of a 30 MB file x3",
+      "category": "benign",
+      "malicious": false,
+      "start": "2026-11-22T07:26:54",
+      "end": "2026-11-22T07:27:04"
+    },
+    {
+      "id": "bm-typos",
+      "name": "legitimate user mistypes the SSH password 6 times",
+      "category": "benign",
+      "malicious": false,
+      "start": "2026-11-22T07:27:39",
+      "end": "2026-11-22T07:28:10"
+    },
+    {
+      "id": "bm-browsing",
+      "name": "burst of 10 ordinary HTTPS requests",
+      "category": "benign",
+      "malicious": false,
+      "start": "2026-11-22T07:28:39",
+      "end": "2026-11-22T07:29:06"
+    }
+  ]
+}

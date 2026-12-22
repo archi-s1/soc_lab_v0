@@ -1,0 +1,9 @@
+{
+  "name": "v1-initial",
+  "baseline": "output/baseline.json",
+  "ssh":      {"threshold": 5, "window": 60},
+  "scan":     {"port_threshold": 15, "window": 10, "allowlist": []},
+  "anomaly":  {"z": 3.0, "min_metrics": 1, "high_signal": [], "min_std": {}},
+  "beacon":   {"min_conn": 8, "threshold": 60, "gate": 0.0, "allow_dst": []},
+  "revshell": {"threshold": 60, "allow_ports": []}
+}

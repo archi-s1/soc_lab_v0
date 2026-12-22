@@ -1,0 +1,66 @@
+# Python environments, bytecode, coverage, and test caches
+venv/
+.venv/
+env/
+ENV/
+__pycache__/
+*.py[cod]
+*$py.class
+.coverage
+.coverage.*
+htmlcov/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.tox/
+
+# Local editor and operating-system files
+.vscode/
+.idea/
+*.swp
+*.swo
+.DS_Store
+Thumbs.db
+
+# Secrets and machine-specific configuration
+.env
+.env.*
+.envrc
+.netrc
+.npmrc
+.pypirc
+!.env.example
+!.env.*.example
+*.pem
+*.key
+*.p12
+*.pfx
+*.jks
+*.keystore
+secrets/
+credentials/
+.aws/
+config.local.*
+*.tfvars
+*.tfstate
+*.tfstate.*
+service-account*.json
+service_account*.json
+firebase-adminsdk*.json
+
+# Locally collected evidence and generated artifacts
+output/
+data/*.log
+data/*.pcap
+data/*.pcapng
+data/real_*
+data/normal_auth.log
+data/attack_auth.log
+*.pcap
+*.pcapng
+*.cap
+*.log
+*.har
+
+# Archive/package output
+submission/*.zip

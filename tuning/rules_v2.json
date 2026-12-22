@@ -1,0 +1,38 @@
+{
+  "name": "v2-tuned",
+  "baseline": "output/baseline_v2.json",
+  "ssh": {
+    "threshold": 8,
+    "window": 60
+  },
+  "scan": {
+    "port_threshold": 15,
+    "window": 10,
+    "allowlist": []
+  },
+  "anomaly": {
+    "z": 4.0,
+    "min_metrics": 2,
+    "high_signal": [
+      "unique_dst_ports",
+      "auth_failures",
+      "dns_queries"
+    ],
+    "min_std": {
+      "auth_failures": 0.75,
+      "dns_queries": 6
+    }
+  },
+  "beacon": {
+    "min_conn": 8,
+    "threshold": 60,
+    "gate": 0.5,
+    "allow_dst": [
+      "127.0.0.1:8100"
+    ]
+  },
+  "revshell": {
+    "threshold": 60,
+    "allow_ports": []
+  }
+}
