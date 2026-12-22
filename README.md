@@ -2,7 +2,7 @@
 
 A Python-based, offline security operations center (SOC) lab that turns saved authentication, network, host, and web telemetry into explainable alerts and Markdown incident reports. It is designed for safe, authorized lab environments and for demonstrating detection engineering, investigation workflow, evidence integrity, and rule tuning.
 
-> This is an educational detection and analysis project, not a production SIEM, EDR, or automated-response platform. Use the live simulation tools only against systems and networks you own or are explicitly authorized to test.
+
 
 ## What it does
 
